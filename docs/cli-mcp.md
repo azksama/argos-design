@@ -27,6 +27,21 @@ Les commandes suivantes s’exécutent sous PowerShell 7 dans le dossier décomp
 - `plugin --help` documente les commandes des [plugins communautaires](../sdk/README.md).
 - `update status` affiche le canal et le statut des [mises à jour](versions.md).
 
+## Passer d’une affiche à un projet Vue
+
+Depuis le dossier des exemples, utilisez un dossier de sortie neuf. L’audit signale les contrastes et les incohérences à examiner. La commande `pack` crée une copie compressée compatible avec Argos 0.5 et les versions suivantes. Les deux dernières commandes relisent le composant Vue généré sans lancer le projet.
+
+```powershell
+.\argos.exe audit --in .\Alpes.ads
+.\argos.exe pack --in .\Alpes.ads --compress --out .\Alpes-compact.ads
+.\argos.exe validate --in .\Alpes-compact.ads
+.\argos.exe export --in .\Alpes-compact.ads --id poster --format vue --project --out .\AtelierVue
+.\argos.exe source --root .\AtelierVue list
+.\argos.exe source --root .\AtelierVue import --file ArgosAfficheAlpes.vue --name ArgosAfficheAlpes --out .\DepuisVue.ads
+```
+
+Sur Linux, utilisez `argos` pour le paquet Debian ou `./argos` pour l’archive portable, avec les chemins adaptés. Sur macOS, le CLI se trouve dans `Argos Design.app/Contents/MacOS/argos`. Travaillez dans un dossier accessible en écriture. Consultez `source --help` pour comparer les valeurs, importer les changements ou préparer une écriture vérifiée.
+
 ## Se connecter à une fenêtre ouverte
 
 Ouvrez `Alpes.ads` dans l’application. Activez **Paramètres → CLI et MCP → Connexion en direct**. Lancez le bloc suivant depuis le dossier contenant l’exécutable et l’exemple. Il propose une autre couleur pour le soleil. Vous pourrez comparer le résultat dans Argos et choisir de l’accepter ou de le refuser.
@@ -79,5 +94,7 @@ Choisissez un dossier de projet aussi précis que possible et un client de confi
 3. Inspectez la sélection avec `execute` et `Print(Pages(),Selection())`. Pour obtenir une image, utilisez `TakeScreenshot(['poster'],'detail')` sur Alpes. `set_selection` et `agent_cursor` permettent de suivre une intervention en direct.
 4. En mode direct, transmettez `expectedRevision` avec les modifications. Actualisez l’état après chaque lot. Avec `propose: true`, le document attend la décision de la personne dans Argos. Activez **Validation des agents** pour imposer la comparaison. Les exports et les écritures de ressources sont désactivés dans une proposition.
 5. Contrôlez le résultat. `get_history` affiche le journal. `undo` peut annuler la dernière modification appartenant à la même connexion et exige la révision actuelle. Enregistrez avec `save` uniquement si un fichier est attendu. Pour un brouillon sans chemin, choisissez sa destination depuis Argos.
+
+Pour inspecter la lisibilité sans modifier le document, appelez `audit_design` avec `uri`, éventuellement `board` et, en mode direct, `expectedRevision`. Le résultat liste les problèmes et les contrastes indéterminés. Un contrôle humain reste nécessaire pour évaluer l’accessibilité.
 
 Les guides intégrés sont exposés comme ressources MCP sous `argos://skills/`. Les guides locaux du dossier de travail peuvent aussi provenir de `.agents/skills/<nom>/SKILL.md`, `.codex/skills`, `.claude/skills`, `.cursor/skills` ou `.pi/skills`.

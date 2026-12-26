@@ -1,18 +1,29 @@
 # Argos Design
 
-**Éditeur de maquettes et de prototypes pour Windows x64** · [English](README.en.md) · [Télécharger la dernière version stable](https://github.com/azksama/argos-design/releases/latest) · [Notes de version](versions/0.4.0.md)
+**Maquettes et prototypes pour Windows et Linux · macOS expérimental** · [English](README.en.md) · [Version stable 0.5.0](https://github.com/azksama/argos-design/releases/tag/v0.5.0) · [Nouveautés](versions/0.5.0.md)
 
 [![Argos Design montrant les trois affiches originales Flux, Onde et Écho dans un même espace de travail](media/nuances.png)](docs/atelier.md)
 
-Argos Design réunit un éditeur multipage, un moteur Rust, une interface en ligne de commande et un serveur MCP local. Créez des écrans sur plusieurs canevas, reliez-les pour tester un parcours et exportez les calques vers React, Tailwind CSS, Jetpack Compose ou Flutter. Les agents peuvent proposer des changements visibles dans l’éditeur, y compris sur un brouillon.
+Argos Design réunit un éditeur multipage, un moteur Rust, une interface en ligne de commande et un serveur MCP local. Créez des écrans sur plusieurs canevas, reliez-les pour tester un parcours et exportez les calques vers React, React avec Tailwind CSS, Vue, Jetpack Compose ou Flutter. Les agents peuvent proposer des changements visibles dans l’éditeur, y compris sur un brouillon.
 
-## Ouvrir son premier projet
+## Installer Argos Design 0.5.0
 
-1. Téléchargez [l’archive Windows x64](https://github.com/azksama/argos-design/releases/download/v0.4.0/Argos-Design-0.4.0-Windows-x64.zip) et décompressez-la dans un dossier accessible en écriture. Gardez `argos-design.exe` et `argos.exe` ensemble.
-2. Ouvrez `argos-design.exe`. Glissez `Nuances.ads` dans la fenêtre. Vous pouvez aussi utiliser **Ctrl + O**.
-3. Lancez le prototype avec **Ctrl + Maj + Entrée**. Cliquez sur l’image d’une affiche pour ouvrir le programme, puis sur **Mon billet**. Le document contient trois pages et sept canevas modifiables.
+| Plateforme | Téléchargement | Démarrage |
+| --- | --- | --- |
+| Windows x64 | [ZIP](https://github.com/azksama/argos-design/releases/download/v0.5.0/Argos-Design-0.5.0-Windows-x64.zip) | Extrayez tout dans un dossier accessible en écriture. Conservez `argos.exe` à côté de `argos-design.exe`. WebView2 est requis. |
+| Debian 12 amd64 | [DEB](https://github.com/azksama/argos-design/releases/download/v0.5.0/Argos-Design-0.5.0-Linux-amd64.deb) | Installez le paquet avec le gestionnaire de logiciels. Cherchez **Argos Design** dans le menu Graphisme. |
+| Linux x64 | [Archive portable](https://github.com/azksama/argos-design/releases/download/v0.5.0/Argos-Design-0.5.0-Linux-x64.tar.gz) | Lancez `./argos-design` dans le dossier extrait. GTK 3 et WebKitGTK 4.1 sont requis. |
+| macOS 12+ · expérimental | [Intel et Apple Silicon](https://github.com/azksama/argos-design/releases/download/v0.5.0/Argos-Design-0.5.0-macOS-universal.zip) | Compilation croisée sans essai sur Mac. Signature ad hoc, sans Developer ID ni notarisation. Le système peut bloquer l’ouverture. |
 
-Le bureau utilise Microsoft Edge WebView2. Les effets GPU utilisent Vulkan ou DirectX 12 selon le matériel. L’éditeur, les fichiers et les exports locaux fonctionnent sans compte Argos. Le téléchargement des versions, l’import d’une page distante et les fournisseurs en ligne utilisent le réseau.
+Les [notes de version](versions/0.5.0.md) indiquent les empreintes des fichiers. Les mises à jour automatiques concernent Windows x64. Le mode d’emploi pour chaque plateforme se trouve dans le [guide des versions](docs/versions.md).
+
+## Essayer les exemples
+
+1. Ouvrez `Nuances.ads` avec **Ctrl + O**. Les exemples sont à côté de l’application dans les archives et dans `/usr/share/argos-design/examples/` pour le paquet Debian. Enregistrez une copie avant d’éditer.
+2. Appuyez sur **Ctrl + Maj + Entrée**. Cliquez sur l’image d’une affiche pour ouvrir le programme, puis sur **Mon billet**. **Échap** revient aux trois pages et sept canevas de la maquette.
+3. Ouvrez `Alpes.ads` et faites glisser le soleil en maintenant **Ctrl**. La forme reste visible pendant le mouvement. **Échap** annule le geste. Après le relâchement, un seul **Ctrl + Z** restaure la position précédente.
+
+**Maj + A** ouvre les outils avancés. Essayez la plume de Bézier, les masques, la timeline, les variantes proposées par des agents et la synchronisation avec les valeurs statiques d’un composant. L’édition locale fonctionne sans compte Argos. Le partage d’un prototype, les imports en ligne et les fournisseurs externes peuvent utiliser le réseau.
 
 ## Guides
 
@@ -29,7 +40,7 @@ Le bureau utilise Microsoft Edge WebView2. Les effets GPU utilisent Vulkan ou Di
 
 **Peut-on ouvrir une maquette Pen ?** Oui. Le bureau importe les fichiers `.pen` compatibles et propose un enregistrement séparé en `.ads`. Gardez les ressources voisines à leur emplacement jusqu’à la conversion. Certains effets, générateurs ou polices peuvent avoir un rendu différent.
 
-**Un fichier Argos est-il transportable ?** Un `.ads` peut incorporer les images, médias, bibliothèques et scripts pris en charge. La commande `pack` vérifie que les ressources locales attendues sont disponibles. Les polices système doivent être installées sur la machine de destination.
+**Un fichier Argos est-il transportable ?** Un `.ads` peut incorporer les images, médias, bibliothèques et scripts pris en charge. La commande `pack` vérifie que les ressources locales attendues sont disponibles. Les polices système doivent être installées sur la machine de destination. La compression optionnelle exige la version 0.5 ou ultérieure. Utilisez une copie classique pour une version antérieure.
 
 **Peut-on utiliser ses propres outils ?** Oui. Une extension `.argosplugin` peut ajouter des commandes, des panneaux de résultats, des imports, des exports ou des guides. Le [SDK public](sdk/README.md) documente le manifeste, l’API et les permissions.
 

@@ -1,8 +1,16 @@
 # Canaux et vérification des versions
 
-[Accueil](../README.md) · [Dernière stable](https://github.com/azksama/argos-design/releases/latest) · [Toutes les versions](https://github.com/azksama/argos-design/releases) · [Notes de 0.4.0](../versions/0.4.0.md)
+[Accueil](../README.md) · [Dernière stable](https://github.com/azksama/argos-design/releases/latest) · [Toutes les versions](https://github.com/azksama/argos-design/releases) · [Notes de 0.5.0](../versions/0.5.0.md)
 
-## Choisir un canal
+## Installer sur Linux ou macOS
+
+Les mises à jour automatiques concernent Windows x64. Pour les autres systèmes, téléchargez le paquet de la version voulue depuis [GitHub Releases](https://github.com/azksama/argos-design/releases). Vérifiez son empreinte avant installation.
+
+- **Debian 12 amd64.** Ouvrez le fichier DEB dans votre gestionnaire de logiciels ou utilisez `sudo apt install ./Argos-Design-0.5.0-Linux-amd64.deb` depuis le dossier de téléchargement. Les exemples se trouvent dans `/usr/share/argos-design/examples/`. Copiez-les dans vos documents avant de les modifier.
+- **Linux x64 portable.** Extrayez le fichier tar.gz dans un nouveau dossier. Lancez `./argos-design` dans ce dossier. Le paquet cible les bibliothèques de Debian 12, dont GTK 3 et WebKitGTK 4.1.
+- **macOS 12+ expérimental.** L’archive universelle contient une application Intel et Apple Silicon. Sa compilation croisée et sa signature locale ad hoc ont été contrôlées sans essai sur un Mac. Elle ne dispose ni de signature Developer ID ni de notarisation. Le système peut bloquer son lancement.
+
+## Choisir un canal sous Windows
 
 Décompressez l’application dans un dossier accessible en écriture. Conservez les fichiers `argos-design.exe` et `argos.exe` ensemble et gardez leurs noms d’origine. Ouvrez **Paramètres → Mises à jour**.
 
@@ -19,15 +27,19 @@ Lorsque la version est prête, enregistrez vos modifications puis fermez Argos e
 
 ## Vérifier le premier téléchargement
 
-Téléchargez uniquement les archives de [ce dépôt](https://github.com/azksama/argos-design/releases). La version 0.4.0 utilise un manifeste signé Ed25519. Les exécutables ne portent pas de signature Authenticode Windows. Vérifiez le ZIP avant d’en exécuter le contenu.
+Téléchargez uniquement les archives de [ce dépôt](https://github.com/azksama/argos-design/releases). La version 0.5.0 utilise un manifeste signé Ed25519. Les exécutables ne portent pas de signature Authenticode Windows. Vérifiez le ZIP avant d’en exécuter le contenu.
 
-Dans le dossier de téléchargement, comparez l’empreinte à celle des [notes de version](../versions/0.4.0.md) avec PowerShell.
+Dans le dossier de téléchargement, comparez l’empreinte à celle des [notes de version](../versions/0.5.0.md) avec PowerShell.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\Argos-Design-0.4.0-Windows-x64.zip
+Get-FileHash -Algorithm SHA256 .\Argos-Design-0.5.0-Windows-x64.zip
 ```
 
-Pour une vérification indépendante avec Node.js, placez le ZIP, `argos-update-windows-x64.json` et `argos-update-windows-x64.json.sig` dans le même dossier. L’exemple ci-dessous utilise la [clé publique de distribution](update-ed25519.pub) au format brut de 32 octets encodé en base64. Vérifiez cette clé par un canal de confiance avant le premier usage. Conservez les octets du manifeste sans les reformater.
+Le fichier [SHA256SUMS.txt](https://github.com/azksama/argos-design/releases/download/v0.5.0/SHA256SUMS.txt) recense les quatre paquets et les deux fichiers de vérification Windows. Sous Linux, utilisez `sha256sum` sur le fichier téléchargé. Sur macOS, utilisez `shasum -a 256`. Comparez le résultat à la ligne du même nom dans les [notes de version](../versions/0.5.0.md). Une empreinte publiée à côté d’un fichier permet de détecter une copie altérée. La signature Ed25519 couvre uniquement le manifeste du ZIP Windows.
+
+### Manifeste Windows
+
+Enregistrer le ZIP dans un nouveau dossier permet de le vérifier avant toute extraction. Pour une vérification indépendante avec Node.js, placez le ZIP, `argos-update-windows-x64.json` et `argos-update-windows-x64.json.sig` dans le même dossier. L’exemple ci-dessous utilise la [clé publique de distribution](update-ed25519.pub) au format brut de 32 octets encodé en base64. Vérifiez cette clé par un canal de confiance avant le premier usage. Conservez les octets du manifeste sans les reformater.
 
 ```powershell
 @'
@@ -44,8 +56,8 @@ const sig = Buffer.from(fs.readFileSync(name + ".sig", "utf8").trim(), "base64")
 if (!verify(null, raw, publicKey, sig)) throw Error("Signature invalide")
 const m = JSON.parse(raw)
 if (m.repository !== "azksama/argos-design" || m.target !== "windows-x86_64" ||
-    m.version !== "0.4.0" || m.channel !== "stable" ||
-    m.name !== "Argos-Design-0.4.0-Windows-x64.zip") throw Error("Version inattendue")
+    m.version !== "0.5.0" || m.channel !== "stable" ||
+    m.name !== "Argos-Design-0.5.0-Windows-x64.zip") throw Error("Version inattendue")
 const zip = fs.readFileSync(m.name)
 if (zip.length !== m.bytes || createHash("sha256").update(zip).digest("hex") !== m.sha256)
   throw Error("Archive incomplete ou modifiee")
@@ -53,7 +65,7 @@ console.log("OK", m.version, m.sha256)
 '@ | node -
 ```
 
-## Utiliser le terminal une fois l’application installée
+## Vérifier les mises à jour avec le CLI Windows
 
 ```powershell
 .\argos.exe update status
