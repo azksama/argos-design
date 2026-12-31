@@ -2,30 +2,36 @@
 
 [Accueil](../README.md) · [Dernière stable](https://github.com/azksama/argos-design/releases/latest) · [Toutes les versions](https://github.com/azksama/argos-design/releases) · [Notes de 0.5.0](../versions/0.5.0.md)
 
+## Essayer la bêta 0.12.0-beta.1
+
+Sous Windows x64, enregistrez vos documents, fermez Argos et lancez [l’installateur](https://github.com/azksama/argos-design/releases/download/v0.12.0-beta.1/Argos-Design-0.12.0-beta.1-Windows-x64-Setup.exe). Il installe l’application pour votre compte et ajoute un raccourci au menu Démarrer. Le ZIP technique contient les deux exécutables de mise à jour. La commande `argos.exe licenses` affiche les notices intégrées.
+
+Les [notes de la bêta](../versions/0.12.0-beta.1.md) donnent les empreintes des paquets et les limites de validation par système. Consultez aussi le [fichier de contrôle de la bêta](https://github.com/azksama/argos-design/releases/download/v0.12.0-beta.1/SHA256SUMS.txt). La signature Ed25519 du manifeste couvre le ZIP de mise à jour Windows. L’installateur ne porte pas de signature Authenticode.
+
 ## Installer sur Linux ou macOS
 
 Les mises à jour automatiques concernent Windows x64. Pour les autres systèmes, téléchargez le paquet de la version voulue depuis [GitHub Releases](https://github.com/azksama/argos-design/releases). Vérifiez son empreinte avant installation.
 
-- **Debian 12 amd64.** Ouvrez le fichier DEB dans votre gestionnaire de logiciels ou utilisez `sudo apt install ./Argos-Design-0.5.0-Linux-amd64.deb` depuis le dossier de téléchargement. Les exemples se trouvent dans `/usr/share/argos-design/examples/`. Copiez-les dans vos documents avant de les modifier.
+- **Debian 12 amd64.** Ouvrez le fichier DEB dans votre gestionnaire de logiciels ou utilisez `sudo apt install ./Argos-Design-0.12.0-beta.1-Linux-amd64.deb` depuis le dossier de téléchargement pour la bêta. Remplacez le numéro par `0.5.0` pour la stable. Les exemples se trouvent dans `/usr/share/argos-design/examples/`. Copiez-les dans vos documents avant de les modifier.
 - **Linux x64 portable.** Extrayez le fichier tar.gz dans un nouveau dossier. Lancez `./argos-design` dans ce dossier. Le paquet cible les bibliothèques de Debian 12, dont GTK 3 et WebKitGTK 4.1.
 - **macOS 12+ expérimental.** L’archive universelle contient une application Intel et Apple Silicon. Sa compilation croisée et sa signature locale ad hoc ont été contrôlées sans essai sur un Mac. Elle ne dispose ni de signature Developer ID ni de notarisation. Le système peut bloquer son lancement.
 
 ## Choisir un canal sous Windows
 
-Décompressez l’application dans un dossier accessible en écriture. Conservez les fichiers `argos-design.exe` et `argos.exe` ensemble et gardez leurs noms d’origine. Ouvrez **Paramètres → Mises à jour**.
+Dans l’application installée ou extraite dans un dossier accessible en écriture, ouvrez **Paramètres → Mises à jour**. Gardez les exécutables `argos-design.exe` et `argos.exe` ensemble avec leurs noms d’origine.
 
 | Canal | Versions acceptées |
 | --- | --- |
-| Stable, par défaut | Versions finales plus récentes. |
+| Stable | Versions finales plus récentes. |
 | Bêta | Versions finales et préversions `beta.N` plus récentes. La version admissible la plus élevée est retenue. |
 
 Le changement de canal annule une installation préparée pour le canal précédent. Revenir à Stable ne réinstalle pas automatiquement une version plus ancienne. Une installation Bêta attendra la prochaine stable supérieure. Si aucune préversion n’est publiée, le canal Bêta peut indiquer la même version que Stable.
 
 Les mises à jour automatiques sont activées par défaut. L’application consulte GitHub Releases au démarrage si le dernier contrôle remonte à au moins six heures, puis vérifie périodiquement si ce délai est écoulé. Elle télécharge la prochaine version en arrière-plan. Vous pouvez aussi appuyer sur **Vérifier**, puis sur **Télécharger**, ou annuler une installation préparée.
 
-Lorsque la version est prête, enregistrez vos modifications puis fermez Argos et les autres instances utilisant ses exécutables. Un assistant local contrôle le téléchargement et remplace les deux exécutables. Les documents, les exemples, les plugins utilisateur et les paramètres restent en place. Rouvrez l’application et contrôlez le numéro de version. Les notes et exemples mis à jour se trouvent également dans le ZIP complet.
+Lorsque la version est prête, enregistrez vos modifications puis fermez Argos et les autres instances utilisant ses exécutables. Un assistant local contrôle le téléchargement et remplace les deux exécutables. Les documents, les exemples, les plugins utilisateur et les paramètres restent en place. Rouvrez l’application et contrôlez le numéro de version.
 
-## Vérifier le premier téléchargement
+## Vérifier le premier téléchargement de la version stable 0.5.0
 
 Téléchargez uniquement les archives de [ce dépôt](https://github.com/azksama/argos-design/releases). La version 0.5.0 utilise un manifeste signé Ed25519. Les exécutables ne portent pas de signature Authenticode Windows. Vérifiez le ZIP avant d’en exécuter le contenu.
 
@@ -72,6 +78,7 @@ console.log("OK", m.version, m.sha256)
 .\argos.exe update check --channel stable
 .\argos.exe update check --channel beta
 .\argos.exe update verify --channel stable
+.\argos.exe update verify --channel beta
 ```
 
 `check` interroge GitHub. `verify` télécharge et vérifie la dernière archive du canal, même si elle correspond à la version installée. Ces deux opérations ne lancent aucune installation. `stage --channel beta` sélectionne ce canal et prépare sa mise à jour si une version plus récente existe. `cancel` annule une mise à jour préparée. `apply` démarre un assistant et rend la main. Après sa fermeture, relancez `update status` et `version` pour contrôler le résultat.

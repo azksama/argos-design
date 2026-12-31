@@ -1,12 +1,20 @@
 # Argos Design
 
-**Maquettes et prototypes pour Windows et Linux · macOS expérimental** · [English](README.en.md) · [Version stable 0.5.0](https://github.com/azksama/argos-design/releases/tag/v0.5.0) · [Nouveautés](versions/0.5.0.md)
+**Maquettes et prototypes pour Windows et Linux · macOS expérimental** · [English](README.en.md) · [Stable 0.5.0](https://github.com/azksama/argos-design/releases/tag/v0.5.0) · [Bêta 0.12.0-beta.1](https://github.com/azksama/argos-design/releases/tag/v0.12.0-beta.1)
 
 [![Argos Design montrant les trois affiches originales Flux, Onde et Écho dans un même espace de travail](media/nuances.png)](docs/atelier.md)
 
 Argos Design réunit un éditeur multipage, un moteur Rust, une interface en ligne de commande et un serveur MCP local. Créez des écrans sur plusieurs canevas, reliez-les pour tester un parcours et exportez les calques vers React, React avec Tailwind CSS, Vue, Jetpack Compose ou Flutter. Les agents peuvent proposer des changements visibles dans l’éditeur, y compris sur un brouillon.
 
-## Installer Argos Design 0.5.0
+## Essayer la bêta 0.12.0-beta.1
+
+[Installer sous Windows x64](https://github.com/azksama/argos-design/releases/download/v0.12.0-beta.1/Argos-Design-0.12.0-beta.1-Windows-x64-Setup.exe) · [Debian](https://github.com/azksama/argos-design/releases/download/v0.12.0-beta.1/Argos-Design-0.12.0-beta.1-Linux-amd64.deb) · [Linux portable](https://github.com/azksama/argos-design/releases/download/v0.12.0-beta.1/Argos-Design-0.12.0-beta.1-Linux-x64.tar.gz) · [macOS expérimental](https://github.com/azksama/argos-design/releases/download/v0.12.0-beta.1/Argos-Design-0.12.0-beta.1-macOS-universal.zip)
+
+Le serveur MCP intégré à l’éditeur permet à un agent de lire ou de modifier plusieurs calques en un seul appel. Ouvrez la maquette, puis copiez la configuration dans **Paramètres → CLI et MCP**. Le serveur propose 35 guides intégrés. L’agent est aussi invité à consulter les skills de design installés dans son propre environnement.
+
+Consultez les [notes et empreintes de la bêta](versions/0.12.0-beta.1.md) et le [guide de connexion](docs/cli-mcp.md). Sous Windows, enregistrez vos documents et fermez les fenêtres Argos avant de lancer l’installateur. Seul le canal Bêta propose cette préversion en mise à jour automatique.
+
+## Installer la version stable 0.5.0
 
 | Plateforme | Téléchargement | Démarrage |
 | --- | --- | --- |

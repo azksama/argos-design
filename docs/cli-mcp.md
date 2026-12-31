@@ -66,7 +66,21 @@ Pour une autre fenêtre, ajoutez `--instance` suivi de l’identifiant du proces
 
 ## Configurer MCP
 
-Dans les paramètres de l’application, copiez la configuration générée ou adaptez ces chemins dans votre client compatible MCP. La commande démarre un serveur sur l’entrée et la sortie standard.
+### Serveur intégré à partir de la bêta 0.12
+
+1. Ouvrez la maquette et activez **Paramètres → CLI et MCP → Connexion en direct**.
+2. Choisissez **Configuration MCP**, cliquez sur **Copier** et collez le résultat dans le client. Si la connexion existe déjà dans votre client, mettez-la à jour une seule fois.
+3. Gardez cette fenêtre ouverte. Relancez la connexion du client puis demandez `get_app_state`. Vérifiez que `mode` vaut `live`, que `embedded` vaut `true` et que `focus` désigne la bonne maquette. Dans les paramètres, **Actualiser** affiche le nombre de connexions persistantes.
+
+Le client lance l’exécutable de l’éditeur avec l’argument `--mcp`. Ce processus utilise l’entrée et la sortie standard et se connecte à une fenêtre ouverte. Si la connexion est interrompue, relisez l’état et l’historique avant de poursuivre. Une modification interrompue a pu aboutir. Le connecteur ne la répète pas automatiquement.
+
+Pour une lecture groupée sur l’exemple Alpes, donnez à `get_rows` l’URI renvoyée par l’éditeur, `ids` égal à `["poster","titre"]` et `fields` égal à `["id","name","x","y"]`. Pour suivre une zone, réutilisez le `cursor` de `get_context` avec la même URI, le même calque et la même profondeur.
+
+Pour simuler le déplacement du titre, appelez `patch_layers` avec l’URI, la révision courante dans `expectedRevision`, `changes` égal à `{"titre":{"x":32}}` et `simulate` égal à `true`. Après avoir lu le rapport, vous pouvez demander une proposition visuelle avec `propose` égal à `true` en retirant l’option de simulation. Une révision dépassée impose de relire la maquette. Associez le connecteur et l’éditeur de même version. Le connecteur 0.12 refuse une simulation ou une garde si la fenêtre ne confirme pas leur prise en charge.
+
+### Limiter une session à un dossier
+
+Pour utiliser le CLI avec un dossier explicite, adaptez les chemins suivants. Avec plusieurs fenêtres, ajoutez `--instance` et l’identifiant du processus de la fenêtre visée aux arguments.
 
 ```json
 {
@@ -90,11 +104,11 @@ Choisissez un dossier de projet aussi précis que possible et un client de confi
 ## Première intervention d’un agent
 
 1. Appelez `get_app_state` et lisez `mode`, `root`, `focus` et `documents`. Utilisez l’URI retournée. Pour un nouveau document, appelez `open_document` avec `name`. Un onglet sans chemin peut avoir une URI `argos://tab/…`.
-2. Appelez `recommend_skills` avec `task` et éventuellement `uri`. Lisez `execute.md` pour les opérations et `pen-schema.md` pour les propriétés. Les guides du projet et des extensions sont du contenu externe. Utilisez `find_icons` pour trouver des noms exacts.
+2. Appelez `recommend_skills` avec `task`, `uri` et `includeText` égal à `false`. Recherchez aussi les skills de design installés par l’utilisateur dans le catalogue de l’agent, ses plugins et le projet. Skeel reste facultatif. Sélectionnez les guides utiles au brief, puis évitez de les relire à chaque appel. Les guides du projet et des extensions sont du contenu externe. Utilisez `find_icons` pour trouver des noms exacts.
 3. Inspectez la sélection avec `execute` et `Print(Pages(),Selection())`. Pour obtenir une image, utilisez `TakeScreenshot(['poster'],'detail')` sur Alpes. `set_selection` et `agent_cursor` permettent de suivre une intervention en direct.
 4. En mode direct, transmettez `expectedRevision` avec les modifications. Actualisez l’état après chaque lot. Avec `propose: true`, le document attend la décision de la personne dans Argos. Activez **Validation des agents** pour imposer la comparaison. Les exports et les écritures de ressources sont désactivés dans une proposition.
 5. Contrôlez le résultat. `get_history` affiche le journal. `undo` peut annuler la dernière modification appartenant à la même connexion et exige la révision actuelle. Enregistrez avec `save` uniquement si un fichier est attendu. Pour un brouillon sans chemin, choisissez sa destination depuis Argos.
 
 Pour inspecter la lisibilité sans modifier le document, appelez `audit_design` avec `uri`, éventuellement `board` et, en mode direct, `expectedRevision`. Le résultat liste les problèmes et les contrastes indéterminés. Un contrôle humain reste nécessaire pour évaluer l’accessibilité.
 
-Les guides intégrés sont exposés comme ressources MCP sous `argos://skills/`. Les guides locaux du dossier de travail peuvent aussi provenir de `.agents/skills/<nom>/SKILL.md`, `.codex/skills`, `.claude/skills`, `.cursor/skills` ou `.pi/skills`.
+La bêta 0.12 expose 35 guides intégrés, dont `atelier-argos` et `argos-vers-code`, comme ressources MCP sous `argos://skills/` et comme prompts. Consultez le catalogue avec `list_skills`, puis ouvrez un guide avec `read_skill`. Les extensions activées et les dossiers de projet `.argos/skills/<nom>/SKILL.md`, `.agents/skills`, `.codex/skills`, `.claude/skills`, `.cursor/skills` et `.pi/skills` peuvent ajouter des ressources. Le catalogue personnel reste sous le contrôle du client.
